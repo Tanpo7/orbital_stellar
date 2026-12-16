@@ -110,6 +110,7 @@ export default function SearchDialog({ open, onClose }: Props) {
             ref={inputRef}
             type="text"
             placeholder="Search docs..."
+            aria-label="Docs search"
             value={query}
             onChange={(e) => { setQuery(e.target.value); setSelected(0) }}
             className="flex-1 bg-transparent text-base text-white placeholder-white/25 outline-none"

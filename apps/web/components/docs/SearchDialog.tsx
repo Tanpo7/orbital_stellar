@@ -117,7 +117,12 @@ export default function SearchDialog({ open, onClose }: Props) {
           />
           {loading && <SpinnerIcon />}
           {query && !loading && (
-            <button onClick={() => setQuery('')} className="text-white/30 hover:text-white/60 transition-colors">
+            <button
+              type="button"
+              aria-label="Clear search"
+              onClick={() => setQuery('')}
+              className="text-white/30 hover:text-white/60 transition-colors"
+            >
               <XIcon />
             </button>
           )}
@@ -148,14 +153,12 @@ export default function SearchDialog({ open, onClose }: Props) {
                       <button
                         onClick={() => navigate(result.href)}
                         onMouseEnter={() => setSelected(i)}
-                        className={`flex items-start gap-4 w-full px-5 py-3.5 text-left transition-colors ${
-                          isSelected ? 'bg-white/[0.06]' : 'hover:bg-white/[0.03]'
-                        }`}
+                        className={`flex items-start gap-4 w-full px-5 py-3.5 text-left transition-colors ${isSelected ? 'bg-white/[0.06]' : 'hover:bg-white/[0.03]'
+                          }`}
                       >
                         {/* Icon */}
-                        <div className={`mt-0.5 flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center ${
-                          isSelected ? 'bg-accent/15 text-accent' : 'bg-white/[0.05] text-white/30'
-                        }`}>
+                        <div className={`mt-0.5 flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center ${isSelected ? 'bg-accent/15 text-accent' : 'bg-white/[0.05] text-white/30'
+                          }`}>
                           <DocIcon />
                         </div>
 
